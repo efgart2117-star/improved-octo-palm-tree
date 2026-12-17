@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <!-- ETIQUETAS OPEN GRAPH PARA VISTA PREVIA EN WHATSAPP -->
+    <meta property="og:title" content="💍 Claudia & Luis | ¡Nos casamos!">
+    <meta property="og:description" content="Estamos muy felices de invitarte a nuestra boda el Sábado 30 de Enero de 2027">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=900">
+    <meta property="og:type" content="website">
+
+    <title>Claudia & Luis | Invitación de Boda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7ede2;
+            color: #4a3f35;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== PORTADA DE APERTURA ===== */
+        .opening-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: linear-gradient(rgba(247, 237, 226, 0.94), rgba(247, 237, 226, 0.94)), url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=900') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            transition: opacity 1.6s ease, visibility 1.6s ease;
+        }
+
+        .opening-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .opening-screen h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(4.5rem, 16vw, 8rem);
+            color: #8b4513;
+            margin-bottom: 12px;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .opening-screen p {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            color: #6f4e37;
+            animation: fadeIn 3s ease-in-out;
+        }
+
+        .open-btn {
+            margin-top: 40px;
+            padding: 16px 40px;
+            background-color: #d4af37;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(139, 69, 19, 0.22);
+            animation: fadeIn 4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== CONTENIDO PRINCIPAL ===== */
+        .main-content {
+            display: none;
+        }
+
+        .main-content.active {
+            display: block;
+        }
+
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 40px 16px;
+        }
+
+        .section {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 28px 22px;
+            margin-bottom: 24px;
+            box-shadow: 0 6px 18px rgba(139, 69, 19, 0.08);
+            border: 1px solid #e8d5c4;
+        }
+
+        h2 {
+            font-family: 'Great Vibes', cursive;
+            color: #8b4513;
+            margin-bottom: 16px;
+            text-align: center;
+            font-size: 2.6rem;
+        }
+
+        .countdown {
+            text-align: center;
+            font-size: clamp(1.3rem, 6vw, 2rem);
+            font-weight: 600;
+            color: #8b4513;
+            padding: 20px;
+            letter-spacing: 1px;
+        }
+
+        .date-info {
+            text-align: center;
+            color: #6f4e37;
+            font-size: 1rem;
+        }
+
+        .map-link {
+            display: block;
+            text-align: center;
+            color: #d4af37;
+            font-weight: 500;
+            margin-top: 12px;
+            text-decoration: none;
+        }
+
+        .divider {
+            width: 80%;
+            height: 1px;
+            background-color: #d4b89a;
+            margin: 26px auto;
+        }
+
+        /* ===== ACORDEÓN ===== */
+        .accordion-header {
+            width: 100%;
+            background-color: #f7ede2;
+            border: none;
+            padding: 16px;
+            border-radius: 16px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: #8b4513;
+            cursor: pointer;
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.7s ease;
+        }
+
+        .accordion-body.open {
+            max-height: 800px;
+            padding-top: 16px;
+        }
+
+        /* ===== BOTONES ===== */
+        .whatsapp-btn {
+            display: block;
+            text-align: center;
+            background-color: #25d366;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 16px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA DE APERTURA -->
+    <div class="opening-screen" id="openingScreen">
+        <h1>Claudia & Luis</h1>
+        <p>¡Nos casamos!</p>
+        <button class="open-btn" id="openBtn">Ver Invitación</button>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="main-content" id="mainContent">
+        <div class="container">
+            <div class="section">
+                <h2>¡Falta poco para el gran día!</h2>
+                <div class="countdown" id="contador"></div>
+                <p class="date-info">Sábado 30 de Enero de 2027<br>Hora: 6:00 Pm</p>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="section">
+                <h2>Ceremonia</h2>
+                <p><strong>Iglesia Santa Maria Stella</strong><br>Carrera 81A #106-61<br>Barrio las Flores</p>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Iglesia+Santa+Maria+Stella+carrera+81A+%23106-61+Barrio+las+Flores" target="_blank">📍 Ver en Google Maps</a>
+            </div>
+
+            <div class="section">
+                <h2>Recepción</h2>
+                <p><strong>Villa Jotmar</strong><br>Carrera 13 #8-54<br>Salgar, Atlántico<br>7:00 pm</p>
+                <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Villa+Jotmar+Carrera+13+%238-54+Salgar+Atlantico" target="_blank">📍 Ver en Google Maps</a>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="section">
+                <button class="accordion-header" id="accordionBtn">Código de Vestimenta</button>
+                <div class="accordion-body" id="accordionBody">
+                    <p><strong>Damas</strong><br>• Formal veraniego / Summer Chic<br>• Vestido largo o midi, telas ligeras y elegantes<br>• Colores vivos, tropicales o estampados: ¡todos son bienvenidos!</p>
+                    <br>
+                    <p><strong>Caballeros</strong><br>• Guayabera</p>
+                    <br>
+                    <p style="color:#8b4513; font-weight:600;">Blanco reservado para los Novios</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Confirmar Asistencia</h2>
+                <a class="whatsapp-btn" href="https://wa.me/573008736252?text=¡Hola!%20Quiero%20confirmar%20mi%20asistencia%20a%20la%20boda%20de%20Claudia%20y%20Luis%20el%2030%20de%20Enero%20de%202027.%20¡Muchas%20gracias!" target="_blank">✅ Confirmar por WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ABRIR INVITACIÓN
+        const openingScreen = document.getElementById('openingScreen');
+        const mainContent = document.getElementById('mainContent');
+        const openBtn = document.getElementById('openBtn');
+
+        openBtn.addEventListener('click', () => {
+            openingScreen.classList.add('hidden');
+            setTimeout(() => {
+                mainContent.classList.add('active');
+            }, 1600);
+        });
+
+        // ACORDEÓN
+        const accordionBtn = document.getElementById('accordionBtn');
+        const accordionBody = document.getElementById('accordionBody');
+        accordionBtn.addEventListener('click', () => {
+            accordionBody.classList.toggle('open');
+        });
+
+        // CONTADOR REGRESIVO
+        function actualizarContador(){
+            const fechaBoda = new Date("January 30, 2027 18:00:00").getTime();
+            const ahora = new Date().getTime();
+            const diferencia = fechaBoda - ahora;
+
+            if(diferencia > 0){
+                const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+                const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+                const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+                document.getElementById("contador").innerHTML = `${dias}d ${horas}h ${minutos}m ${segundos}s`;
+            } else {
+                document.getElementById("contador").innerHTML = "¡Es hoy! 💍";
+            }
+        }
+        actualizarContador();
+        setInterval(actualizarContador, 1000);
+    </script>
+</body>
+</html>
